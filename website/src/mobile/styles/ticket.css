@@ -1,0 +1,82 @@
+/* Mobile ticket stock. Join dimensions share one set of locally adjustable tokens. */
+.continuous-ticket{
+ container-type:inline-size;
+ --side-notch-radius:var(--edit-ticket-notch,9px);
+ --micro-hole-diameter:3.6px;
+ --micro-hole-gap:3.6px;
+ --perforation-band-height:20px;
+ --perforation-inset-x:11.5px;
+ --ticket-proportion:var(--edit-ticket-ratio,507 / 348);
+}
+.ticket{
+ --surface-background:var(--edit-ticket-white,var(--ticket));--surface-foreground:var(--ink);
+ display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;gap:clamp(6px,2cqi,12px);
+ aspect-ratio:var(--ticket-proportion);padding:clamp(12px,4.5cqi,24px);
+ background:var(--surface-background);color:var(--surface-foreground);
+ text-align:start;text-decoration:none;position:relative;isolation:isolate;
+}
+.ticket-segment{filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--ink) 18%,transparent))}
+.ticket[data-tone=lavender]{--surface-background:var(--edit-ticket-lavender,var(--accent))}
+.ticket[data-tone=sage]{--surface-background:var(--edit-ticket-sage,color-mix(in srgb,var(--signal) 38%,var(--ticket)))}
+.ticket.surface-dark{--surface-background:var(--edit-ticket-dark,var(--ink));--surface-foreground:var(--on-dark)}
+.continuous-ticket[data-edge=rounded] .ticket{border-radius:12px}
+.continuous-ticket[data-edge=notched] .ticket{
+ --solid-corner:linear-gradient(#000,#000);
+ mask:var(--top-left,var(--solid-corner)) top left / 51% 51% no-repeat,
+      var(--top-right,var(--solid-corner)) top right / 51% 51% no-repeat,
+      var(--bottom-left,var(--solid-corner)) bottom left / 51% 51% no-repeat,
+      var(--bottom-right,var(--solid-corner)) bottom right / 51% 51% no-repeat;
+}
+.continuous-ticket[data-edge=notched] .ticket-perforation + .ticket-segment .ticket{
+ --top-left:radial-gradient(circle at top left,transparent var(--side-notch-radius),#000 calc(var(--side-notch-radius) + .35px));
+ --top-right:radial-gradient(circle at top right,transparent var(--side-notch-radius),#000 calc(var(--side-notch-radius) + .35px));
+}
+.continuous-ticket[data-edge=notched] .ticket-segment:has(+ .ticket-perforation) .ticket{
+ --bottom-left:radial-gradient(circle at bottom left,transparent var(--side-notch-radius),#000 calc(var(--side-notch-radius) + .35px));
+ --bottom-right:radial-gradient(circle at bottom right,transparent var(--side-notch-radius),#000 calc(var(--side-notch-radius) + .35px));
+}
+.ticket-extra-arrow{display:inline-grid;place-items:center;margin-inline-start:5px;width:22px;height:22px;color:var(--ink);background:var(--signal);font:inherit}
+.ticket-perforation{height:0;position:relative;z-index:2;pointer-events:none}
+/* A single row of paper-coloured micro-holes is centred on the shared edge. */
+.ticket-perforation::after{
+ --hole-radius:calc(var(--micro-hole-diameter) / 2);
+ --hole-pitch:calc(var(--micro-hole-diameter) + var(--micro-hole-gap));
+ content:'';
+ position:absolute;
+ inset-inline:var(--perforation-inset-x);
+ inset-block-start:calc(var(--perforation-band-height) / -2);
+ height:var(--perforation-band-height);
+ background:radial-gradient(circle,
+   var(--paper) calc(var(--hole-radius) - .35px),
+   color-mix(in srgb,var(--ink) 26%,var(--paper)) var(--hole-radius),
+   color-mix(in srgb,var(--ink) 14%,transparent) calc(var(--hole-radius) + .28px),
+   transparent calc(var(--hole-radius) + .62px))
+   center / var(--hole-pitch) 100% space no-repeat;
+}
+.ticket-top,.ticket-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ticket-meta{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;row-gap:2px}
+.ticket-meta span+span{padding-inline-start:9px;border-inline-start:1px solid currentColor}
+.ticket-category{padding:3px 6px;border:1px solid currentColor;text-align:end}
+.ticket-main{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-areas:"title title" "rule rule" "label figure" "caption figure";
+ grid-template-rows:auto auto auto 1fr;align-items:start;align-content:center;
+ column-gap:clamp(12px,5cqi,24px);row-gap:4px;padding-top:clamp(7px,3cqi,16px)
+}
+.ticket-main::before{
+ content:"";grid-area:rule;border-top:1px solid color-mix(in srgb,currentColor 36%,transparent);
+ margin-block:clamp(3px,1.5cqi,8px)
+}
+.ticket-main>div:first-child{display:contents}
+.ticket h3{grid-area:title;margin:0;color:inherit;text-wrap:balance;overflow-wrap:anywhere}
+.ticket-presenter{grid-area:label}
+.ticket-type{grid-area:caption;overflow-wrap:anywhere}
+.ticket-figure{grid-area:figure;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px}
+.ticket-figure .technical{grid-row:1}
+.ticket-figure img{grid-row:2;width:clamp(26px,8cqi,48px);aspect-ratio:1;object-fit:contain}
+.ticket-bottom{padding-top:clamp(6px,2cqi,12px)}
+.ticket-code{display:grid;gap:2px}
+.barcode{display:block;width:clamp(70px,24cqi,126px);height:clamp(11px,3.6cqi,18px);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 9px,currentColor 9px 11px,transparent 11px 12px)}
+.ticket-action.technical{text-align:end}
+.ticket:hover .ticket-action,.ticket:focus-visible .ticket-action{text-decoration:underline;text-underline-offset:.2em}
+.ticket.surface-dark:focus-visible{outline-color:var(--signal)}

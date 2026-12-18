@@ -1,0 +1,80 @@
+
+body:has(.mobile-site){background:var(--paper)}
+.mobile-site {--gutter:clamp(18px,6vw,30px);min-height:100dvh}
+.mobile-site .page-heading p{max-width:37ch}
+.mobile-site .ticket{aspect-ratio:auto;min-height:max(215px,68.64cqi)}
+.mobile-site .paper .text-links{row-gap:8px}
+.mobile-site [data-region=guide] details{padding:0}
+.mobile-site [data-region=guide] summary{min-height:52px;align-items:center}
+.mobile-site [data-region=guide] details p{padding-block:4px 17px}
+.mobile-site .booking textarea{min-height:128px}
+.mobile-site .bottom-nav a{min-width:0}
+
+.mobile-site{--gutter:clamp(16px,5.4vw,27px);background:var(--paper);--role-page-size:clamp(2.55rem,12vw,4rem)}
+.mobile-site .home-hero{margin-inline:calc(-1 * var(--gutter));padding:17px var(--gutter) 20px;background:var(--ink);color:var(--on-dark);position:relative;isolation:isolate;overflow:hidden}
+.mobile-site .home-hero::before{content:'';position:absolute;z-index:-1;width:270px;height:270px;inset:42px -110px auto auto;border:42px solid #484359;border-radius:50%}
+.hero-frame{position:relative}
+.hero-frame .hero-reference{
+ visibility:hidden;
+ --sans:Inter,Arial,sans-serif;
+ --serif:Newsreader,Georgia,serif;
+ --mono:'IBM Plex Mono',Consolas,monospace;
+}
+.hero-frame .hero-reference::before{content:none}
+.mobile-site .hero-localized{
+ position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;overflow:visible;
+}
+.mobile-site .hero-localized::before{background:radial-gradient(circle at calc(100% - 25px) 177px,transparent 0 93px,#484359 94px 135px,transparent 136px);border:0;border-radius:0;inset:0;width:auto;height:auto}
+.mobile-site .hero-localized .hero-information{flex:1;margin-top:12px}
+.mobile-site .hero-localized .hero-statement{flex:1;letter-spacing:0;line-break:strict;text-wrap:wrap;word-break:normal}
+.mobile-site .hero-localized .hero-statement:lang(zh-CN){font-size:clamp(18px,5.55vw,31px);line-height:1.48;font-weight:500;transform:translateY(-4px)}
+.mobile-site .hero-localized .hero-statement:lang(ja){font-size:clamp(17px,5.15vw,29px);line-height:1.5;font-weight:500;transform:translateY(2px)}
+.mobile-site .hero-localized .admission{flex:none;margin-top:12px}
+.mobile-site .session{color:var(--ink);background:var(--signal)}
+.mobile-site .season-block{background:var(--accent);color:var(--ink);border:0}
+.mobile-site .admission{background:none;border-color:#867f91;margin-top:22px}
+.mobile-site .programme-heading{border:0;padding-top:20px}
+.mobile-site .programme-search,.mobile-site .programme-disclosure summary{background:var(--ticket)}
+.mobile-site .ticket-main{grid-template-areas:'title title' 'caption figure' 'label figure';grid-template-columns:minmax(0,1fr) 58px;grid-template-rows:auto auto auto}
+.mobile-site .ticket-main::before{display:none}
+.mobile-site .ticket-segment:nth-child(4n+3) .ticket-figure{transform:rotate(-7deg)}
+.mobile-site .ticket-figure img{width:54px}
+.mobile-site .ticket h3{text-wrap:pretty}
+.mobile-site [data-region=profile] .paper{background:var(--ink);color:var(--on-dark);padding:22px 17px}
+.mobile-site [data-region=profile] .paper>h2{font:400 2.25rem/1 var(--serif);color:#d9d0ed}
+.mobile-site [data-region=profile] .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.mobile-site [data-region=profile] .info-grid section{border-color:#8d8897}
+/* Combined layouts for the guide and ticket office, on Taste paper. */
+.mobile-site .site-main:is([data-page=company],[data-page=audience-guide],[data-page=box-office]){
+ --gutter:clamp(18px,6vw,30px);
+ --role-page-size:clamp(2.8rem,13vw,4.4rem);
+}
+.mobile-site .site-main:is([data-page=company],[data-page=audience-guide],[data-page=box-office]) .page-heading{
+ padding:35px 0 17px;
+ border-bottom:3px solid var(--accent);
+}
+.mobile-site [data-region=guide] .paper{counter-reset:chapter}
+.mobile-site [data-region=guide] summary{
+ display:grid;
+ grid-template-columns:30px minmax(0,1fr) auto;
+}
+.mobile-site [data-region=guide] summary::before{
+ counter-increment:chapter;
+ content:counter(chapter,decimal-leading-zero);
+ font:12px var(--mono);
+ background:var(--accent);
+ padding:4px;
+ text-align:center;
+}
+.mobile-site [data-region=guide] details p{padding-inline-start:42px}
+.mobile-site [data-region=contact] .paper{
+ padding:17px 13px 21px;
+ background:var(--ticket);
+ border-block:1px dashed #797168;
+}
+.mobile-site [data-region=contact] .booking textarea{background:#f8f5ee}
+.mobile-site [data-region=contact] .booking button{
+ background:var(--ink);
+ color:var(--on-dark);
+ border-inline-end:6px solid var(--signal);
+}

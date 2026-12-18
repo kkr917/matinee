@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "revision": 34,
+  "name": "MATINÉE",
+  "theme": {
+    "paper": "#eae9df",
+    "ink": "#25272c",
+    "accent": "#a7a1c9",
+    "dot": "#50545f",
+    "dot-spacing": 13,
+    "dot-size": 1,
+    "dot-opacity": 0.48,
+    "title-font": "",
+    "body-font": ""
+  },
+  "assets": [],
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "featured"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "featured"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    },
+    {
+      "id": "repertoire",
+      "name": "Repertoire",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "filters",
+            "tickets"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "filters",
+            "tickets"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    },
+    {
+      "id": "company",
+      "name": "Company",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "profile"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "profile"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    },
+    {
+      "id": "audience-guide",
+      "name": "Audience Guide",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "guide"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "guide"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    },
+    {
+      "id": "box-office",
+      "name": "Box Office",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "contact"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "contact"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    },
+    {
+      "id": "production-details",
+      "name": "Production Details",
+      "layouts": {
+        "mobile": {
+          "regions": [
+            "intro",
+            "details",
+            "related"
+          ],
+          "settings": {},
+          "layers": []
+        },
+        "desktop": {
+          "regions": [
+            "intro",
+            "details",
+            "related"
+          ],
+          "settings": {},
+          "layers": []
+        }
+      }
+    }
+  ],
+  "builtins": {},
+  "visual": {
+    "style": {
+      "holeDiameter": 8.5,
+      "holeGap": 3.5
+    },
+    "copy": {},
+    "tickets": {
+      "order": [],
+      "hidden": [],
+      "tones": {}
+    }
+  }
+}

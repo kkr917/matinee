@@ -1,0 +1,45 @@
+.desktop-header{--mast-surface:var(--ticket)}
+.mast-popover{position:relative;border:0;padding:0;flex:none;z-index:8}
+.mast-popover summary{display:flex;align-items:center;justify-content:space-between;min-width:var(--edit-language-width,100px);min-height:var(--edit-language-height,34px);padding:0 10px;gap:9px;list-style:none;border:1px solid var(--ink);background:var(--edit-language-background,var(--mast-surface,var(--paper)))}
+.mast-popover summary::-webkit-details-marker,.programme-disclosure summary::-webkit-details-marker{display:none}
+.disclosure-chevron{flex:none;display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-4px 2px 0}
+details[open]>summary .disclosure-chevron{transform:rotate(225deg);margin-top:4px}
+.mast-panel{position:absolute;right:0;top:calc(100% - 1px);width:100%;border:1px solid var(--ink);background:var(--edit-language-background,var(--mast-surface,var(--paper)))}
+.mast-panel .languages{display:grid;gap:0}
+.mast-panel .languages button{min-height:var(--edit-language-height,34px);text-align:start;padding:3px 10px;background:transparent}
+.mast-panel .languages button[aria-pressed=true]{box-shadow:inset 2px 0 var(--edit-language-mark,currentColor)}
+.mast-panel .languages button:focus-visible{outline-offset:-3px}
+.mast-panel .languages button+button{border-top:1px solid var(--ink)}
+.programme-filters{
+ --programme-control-size:var(--edit-filter-height,47px);
+ --programme-field-muted:var(--edit-filter-muted,var(--muted));
+ --programme-status-green:var(--edit-filter-status,#4f6227);
+ --programme-panel-line:1px solid color-mix(in srgb,var(--ink) calc(var(--edit-filter-line,25)*1%),transparent);
+ --programme-panel-row:var(--edit-filter-row,36px);
+ --programme-panel-inset:9px;
+ text-align:start;display:grid;gap:8px
+}
+.programme-search{display:grid;grid-template-columns:minmax(0,1fr) var(--programme-control-size);min-height:var(--programme-control-size);border:1px solid var(--ink);background:var(--paper)}
+.programme-search input,.programme-search button{background:transparent;border:0;border-radius:0;color:var(--ink)}
+.programme-search input{padding:6px 11px;min-width:0;font:var(--programme-field-font);appearance:none}
+.programme-search input::placeholder{color:var(--programme-field-muted);opacity:1}
+.programme-search button{display:grid;place-items:center;border-left:1px solid var(--ink);padding:0}
+.programme-search svg{width:21px;height:21px}
+.programme-disclosure{border:0;padding:0}
+.programme-disclosure summary{min-height:var(--programme-control-size);padding:6px 11px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;gap:9px;align-items:center;list-style:none;border:1px solid var(--ink);background:var(--paper);color:var(--programme-field-muted);font:var(--programme-field-font)}
+.programme-filter-current{color:var(--programme-status-green);text-align:end;overflow-wrap:anywhere}
+.programme-disclosure .disclosure-chevron{color:var(--ink)}
+.programme-filter-panel{margin-top:5px;border:var(--programme-panel-line);background:color-mix(in srgb,var(--edit-filter-panel,var(--paper)) calc(var(--edit-filter-opacity,82)*1%),transparent);backdrop-filter:blur(1px)}
+.programme-filter-columns{display:grid;grid-template-columns:43% 57%}
+.programme-filter-columns section{min-width:0;padding-inline:var(--programme-panel-inset)}
+.programme-filter-columns section+section{border-left:var(--programme-panel-line)}
+.programme-filter-columns h3,.programme-filter-panel button{
+ display:flex;align-items:center;min-height:var(--programme-panel-row);
+ padding:5px 6px}
+.programme-filter-columns h3{border-bottom:var(--programme-panel-line)}
+.programme-filter-panel button{border:0;background:none;text-align:start}
+.programme-filter-columns button{width:100%;overflow-wrap:anywhere}
+.programme-filter-columns button+button{border-top:var(--programme-panel-line)}
+.programme-filter-columns button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.programme-filter-actions{display:flex;justify-content:space-between;gap:8px;border-top:var(--programme-panel-line);padding-inline:var(--programme-panel-inset)}
+.programme-search :focus-visible,.programme-filter-panel :focus-visible,.programme-disclosure summary:focus-visible{outline-offset:-3px}
